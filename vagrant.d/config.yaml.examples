@@ -215,8 +215,12 @@ subsystems:
             port: 3000
             password: 'Grafana@123'
             
-            volumes: ['grafana-storage', 'prometheus_data' 'alertmanager_data']
-            networks: ['grafana-net']
+            volumes:
+                - 'grafana-storage'
+                - 'prometheus_data'
+                - 'alertmanager_data'
+            networks:
+                - 'grafana-net'
             
             dataSources:
                 prometheus:
@@ -234,8 +238,8 @@ subsystems:
                         # SMTP Config
                         email_from: 'i.atanasov77@gmail.com'
                         smarthost: 'smtp.gmail.com:587'
-                        auth_username: 'i.atanasov77@gmail.com'
-                        auth_identity: 'i.atanasov77@gmail.com'
+                        auth_username: 'user@example.com'
+                        auth_identity: 'user@example.com'
                         auth_password: 'xxxxxxxxxxxxxxxxx'
                         
                         receivers:
@@ -248,15 +252,21 @@ subsystems:
                     
                     exporters:
                         node:
+                            name: 'node-exporter'
+                            type: 'node-exporter'
                             version: 'latest'
                             port: 9100
                             targets: ['node-exporter:9090']
                         blackbox:
+                            name: 'blackbox-exporter'
+                            type: 'blackbox-exporter'
                             version: 'latest'
                             port: 9115
                             targets: ['https://vankosoft.org']
                             blackboxUrl: blackbox-exporter:9115
                         mercure:
+                            name: 'mercure-exporter'
+                            type: 'mercure-exporter'
                             port: 2019
                             targets: ['mercure:2019'] # Replace 'mercure' with your container name, IP, or hostname
                 graphite:
