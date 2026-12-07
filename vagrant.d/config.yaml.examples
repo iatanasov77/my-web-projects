@@ -230,6 +230,9 @@ subsystems:
                     port: 9090
                     scrapeInterval: 15s
                     
+                    sslCertificates:
+                        - 'myprojects.lh'
+                    
                     alertmanager:
                         version: 'latest'
                         port: 9093
@@ -256,19 +259,37 @@ subsystems:
                             type: 'node-exporter'
                             version: 'latest'
                             port: 9100
+                            
+                            # scheme: https
                             targets: ['node-exporter:9090']
+                        
                         blackbox:
                             name: 'blackbox-exporter'
                             type: 'blackbox-exporter'
                             version: 'latest'
                             port: 9115
-                            targets: ['https://vankosoft.org']
+                            
+                            # scheme: https
+                            targets: ['https://example.com']
                             blackboxUrl: blackbox-exporter:9115
+                        
                         mercure:
                             name: 'mercure-exporter'
                             type: 'mercure-exporter'
                             port: 2019
+                            
                             targets: ['mercure:2019'] # Replace 'mercure' with your container name, IP, or hostname
+                        
+                        vs_org_mariadb:
+                            name: 'example-com-mariadb-exporter'
+                            type: 'vs-mariadb-exporter'
+                            
+                            tls: true
+                            skipVerify: true
+                            # sslCrt: 'example.com'
+                            
+                            scheme: https
+                            targets: ['example.com']
                 graphite:
                     enabled: true
                     version: 'latest'
