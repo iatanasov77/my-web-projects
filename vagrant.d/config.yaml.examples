@@ -209,6 +209,29 @@ subsystems:
     
     app_monitoring:
         enabled: true
+        
+        rabbitmq:
+            enabled: true
+            version: '4.4-management'
+            adminPass: 'Rabbit123'
+            
+            ports:
+                exchange: 5672
+                manager: 15672
+                prometheusPlugin: 15692
+            
+            exchanges:
+                - name: 'user.exchange'
+                  type: 'direct'
+            
+            queues:
+                - name: 'user.queue'
+            
+            bindings:
+                - source: 'user.exchange'
+                  destination: 'user.queue'
+                  routing_key: 'user.created'
+        
         grafana:
             enabled: true
             version: 'latest'
@@ -272,6 +295,15 @@ subsystems:
                             # scheme: https
                             targets: ['https://example.com']
                             blackboxUrl: blackbox-exporter:9115
+                        
+                        rabbitmq:
+                            name: 'rabbitmq-exporter'
+                            type: 'rabbitmq-exporter'
+                            version: 'latest'
+                            port: 15692
+                            
+                            # scheme: https
+                            targets: ['rabbitmq:15692']
                         
                         mercure:
                             name: 'mercure-exporter'
