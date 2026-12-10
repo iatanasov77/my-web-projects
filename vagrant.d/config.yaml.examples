@@ -210,28 +210,6 @@ subsystems:
     app_monitoring:
         enabled: true
         
-        rabbitmq:
-            enabled: true
-            version: '4.4-management'
-            adminPass: 'Rabbit123'
-            
-            ports:
-                exchange: 5672
-                manager: 15672
-                prometheusPlugin: 15692
-            
-            exchanges:
-                - name: 'user.exchange'
-                  type: 'direct'
-            
-            queues:
-                - name: 'user.queue'
-            
-            bindings:
-                - source: 'user.exchange'
-                  destination: 'user.queue'
-                  routing_key: 'user.created'
-        
         grafana:
             enabled: true
             version: 'latest'
@@ -333,6 +311,60 @@ subsystems:
             dashboards:
                 - 'blackbox_prometheus'
                 - 'mercure_prometheus'
+        
+        kafka:
+            enabled: true
+            version: 'latest'
+            adminPass: 'Kafka123'
+            
+            nodes:
+                - 'kafka1'
+            
+            exporters:
+                KafkaExporter:
+                    enabled: true
+                    version: 'latest'
+                    port: 9308
+                    
+                JmxExporter:
+                    enabled: true
+                    version: '0.20.0' # Newer Versions not suport prometheus example configs
+                    # version: '1.0.0'
+                    # version: '1.0.1'
+                    port: 9101
+                    
+                    config: 'kafka-2_0_0.yml'
+                    # config: 'kafka-kraft-3_0_0.yml'
+                    # config: 'kafka-connect.yml'
+            
+            ports:
+                listener: 9092
+                voter: 9093
+                ui: 8089
+                prometheusPlugin: 15692
+                jmxExporter: 9101
+        
+        rabbitmq:
+            enabled: true
+            version: '4.4-management'
+            adminPass: 'Rabbit123'
+            
+            ports:
+                exchange: 5672
+                manager: 15672
+                prometheusPlugin: 15692
+            
+            exchanges:
+                - name: 'user.exchange'
+                  type: 'direct'
+            
+            queues:
+                - name: 'user.queue'
+            
+            bindings:
+                - source: 'user.exchange'
+                  destination: 'user.queue'
+                  routing_key: 'user.created'
     
     ##############################################################################################
     # Mercure Releases: https://github.com/dunglas/mercure/releases

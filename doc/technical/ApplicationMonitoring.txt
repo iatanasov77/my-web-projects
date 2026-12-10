@@ -1,0 +1,11 @@
+1. Docker Compose Service Waiting
+    https://stackoverflow.com/a/72629559/12693473
+
+2. Producing Messages
+
+
+3. Consuming Messages
+
+    
+    php bin/game-platform messenger:consume async -vv
+
