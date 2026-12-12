@@ -1,3 +1,22 @@
+6.4.0	|	Release date: **12.12.2026**
+============================================
+* New Features:
+  - Improve PHP Extension Swoole Installation.
+  - Update Vagrant Machine Config.
+  - Many Many Improvements.
+  - Some Improvement.
+  - Add a New Subsystem for Application Monitoring.
+  - Create a Feature to Create Grafana Dashboards.
+  - Add New Subsytem for App Monitoring.
+  - Improve Prometheus Config Template.
+  - Change Grafana Password in Puppet Module.
+  - Improve Alert Manger Prometheus.
+  - Improve Application Monitoring.
+  - Add RabbitMQ into Application Monitoring.
+  - Create RabbitMQ Subsytem.
+  - Create Apache Kafka Subsystem.
+
+
 6.3.2	|	Release date: **07.10.2026**
 ============================================
 * New Features:
