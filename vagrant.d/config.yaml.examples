@@ -60,6 +60,7 @@ subsystems:
         enabled: true
         docker_users: ['vagrant', 'root']
         version: 'latest'
+        dns: ['8.8.8.8', '10.0.2.3']
         ############################################################################################
         # Uncomment 'tcp_bind' options if you want docker engine to be accessed from other hosts
         ############################################################################################
@@ -207,22 +208,195 @@ subsystems:
         enabled: true
         stripe_cli: true
     
+    app_monitoring:
+        enabled: true
+        
+        grafana:
+            enabled: true
+            version: 'latest'
+            port: 3000
+            password: 'Grafana@123'
+            
+            volumes:
+                - 'grafana-storage'
+                - 'prometheus_data'
+                - 'alertmanager_data'
+            networks:
+                - 'grafana-net'
+            
+            dataSources:
+                prometheus:
+                    enabled: true
+                    version: 'latest'
+                    host: 'prometheus'
+                    port: 9090
+                    scrapeInterval: 15s
+                    
+                    sslCertificates:
+                        - 'myprojects.lh'
+                    
+                    alertmanager:
+                        version: 'latest'
+                        port: 9093
+                        alertmanagerUrl: alertmanager:9093
+                        
+                        # SMTP Config
+                        email_from: 'i.atanasov77@gmail.com'
+                        smarthost: 'smtp.gmail.com:587'
+                        auth_username: 'user@example.com'
+                        auth_identity: 'user@example.com'
+                        auth_password: 'xxxxxxxxxxxxxxxxx'
+                        
+                        receivers:
+                            web_hook:
+                                name: 'web.hook'
+                                webhook_url: 'https://webhook.site/xxxxxxxxxxxxxxxxx'
+                            email_alerts:
+                                name: 'email-alerts'
+                                email_to: 'email_name@example.com'
+                    
+                    exporters:
+                        node:
+                            name: 'node-exporter'
+                            type: 'node-exporter'
+                            version: 'latest'
+                            port: 9100
+                            
+                            # scheme: https
+                            targets: ['node-exporter:9090']
+                        
+                        blackbox:
+                            name: 'blackbox-exporter'
+                            type: 'blackbox-exporter'
+                            version: 'latest'
+                            port: 9115
+                            
+                            # scheme: https
+                            targets: ['https://example.com']
+                            blackboxUrl: blackbox-exporter:9115
+                        
+                        rabbitmq:
+                            name: 'rabbitmq-exporter'
+                            type: 'rabbitmq-exporter'
+                            version: 'latest'
+                            port: 15692
+                            
+                            # scheme: https
+                            targets: ['rabbitmq:15692']
+                        
+                        mercure:
+                            name: 'mercure-exporter'
+                            type: 'mercure-exporter'
+                            port: 2019
+                            
+                            targets: ['mercure:2019'] # Replace 'mercure' with your container name, IP, or hostname
+                        
+                        vs_org_mariadb:
+                            name: 'example-com-mariadb-exporter'
+                            type: 'vs-mariadb-exporter'
+                            
+                            tls: true
+                            skipVerify: true
+                            # sslCrt: 'example.com'
+                            
+                            scheme: https
+                            targets: ['example.com']
+                graphite:
+                    enabled: true
+                    version: 'latest'
+                    host: 'graphite'
+                    port: 8080
+                    
+                    exporters: {}
+            
+            dashboards:
+                - 'blackbox_prometheus'
+                - 'mercure_prometheus'
+        
+        kafka:
+            enabled: true
+            version: 'latest'
+            adminPass: 'Kafka123'
+            
+            nodes:
+                - 'kafka1'
+            
+            exporters:
+                KafkaExporter:
+                    enabled: true
+                    version: 'latest'
+                    port: 9308
+                    
+                JmxExporter:
+                    enabled: true
+                    version: '0.20.0' # Newer Versions not suport prometheus example configs
+                    # version: '1.0.0'
+                    # version: '1.0.1'
+                    port: 9101
+                    
+                    config: 'kafka-2_0_0.yml'
+                    # config: 'kafka-kraft-3_0_0.yml'
+                    # config: 'kafka-connect.yml'
+            
+            ports:
+                listener: 9092
+                voter: 9093
+                ui: 8089
+                prometheusPlugin: 15692
+                jmxExporter: 9101
+        
+        rabbitmq:
+            enabled: true
+            version: '4.4-management'
+            adminPass: 'Rabbit123'
+            
+            ports:
+                exchange: 5672
+                manager: 15672
+                prometheusPlugin: 15692
+            
+            exchanges:
+                - name: 'user.exchange'
+                  type: 'direct'
+            
+            queues:
+                - name: 'user.queue'
+            
+            bindings:
+                - source: 'user.exchange'
+                  destination: 'user.queue'
+                  routing_key: 'user.created'
+    
     ##############################################################################################
     # Mercure Releases: https://github.com/dunglas/mercure/releases
     # Set Version whithout 'v' Prefix
     #
     # Useful Example: https://github.com/dunglas/mercure/issues/157#issuecomment-603942652
+    #
+    # Grafana Monitoring Examples
+    # ===========================
+    # https://mercure-imaging.org/docs/monitoring.html
+    #
+    # https://www.akamai.com/cloud/guides/install-graphite-and-grafana
+    # https://github.com/myoperator/grafana-graphite-statsd/blob/master/grafana/datasources/local-graphite.yaml
+    # https://grafana.com/grafana/dashboards/18395-mercure/
     ##############################################################################################
     mercure_hub:
         enabled: true
         version: '1.0.0'
-        installType: 'docker' # Can to be 'docker' or 'binary'
+        installType: 'docker_compose' # Can to be 'docker', 'docker_compose' or 'binary'
+        
         mercure:
             host: 'mercure-hub.lh'
             proxy: 'myprojects.lh'
             httpPort: '8080'
             httpsPort: '8443'
             jwtSecret: '!ChangeThisMercureHubJWTSecretKey!'
+            
+            customCaddyfile: false
+            customMercureConfig: true
+            graphiteIp: '10.3.3.2'
+            graphitePort: 2003
             
             ###########################################################################
             # Add in 'installed_projects.json' "hasMercureHub": true, in the base host
@@ -235,6 +409,7 @@ subsystems:
             
             certKey: '/opt/mkcert/myprojects.lh-key.pem'
             certFile: '/opt/mkcert/myprojects.lh.pem'
+        
         caTrustNotify:
             - mercure
     
@@ -245,17 +420,13 @@ subsystems:
                 command:
                     cwd: '/projects/VS_GamePlatform'
                     phpBin: '/usr/bin/php' # In Production: /usr/bin/php8.2
-                    
-                    # Ratchet Command
-                    command: 'bin/game-platform vgp:websocket:game 0.0.0.0 8092'
+                    command: 'bin/game-platform vgp:websocket:game --host=0.0.0.0 --port=8092 --handler=vs_websocket_games_handler'
             
             swoole_game_platform_game:
                 command:
                     cwd: '/projects/VS_WebSocketServer'
                     phpBin: '/usr/bin/php' # In Production: /usr/bin/php8.2
-                    
-                    # Swoole Command
-                    command: 'bin/game-platform vankosoft:swoole-websocket:server --host=0.0.0.0 --port=8094'
+                    command: 'bin/game-platform vankosoft:swoole-websocket:server --host=0.0.0.0 --port=8094 --handler=vs_websocket_server_handler'
     
     # Require PHP to have ZMQ Extension Loaded         
     zmqsocket_server:
@@ -583,7 +754,8 @@ lamp:
         #########################################################
         swoole:
             enabled: true
-            package_name: 'php-swoole'
+            extension: 'swoole' # Avaiable options: 'swoole', 'openswoole'
+            swoole_package_name: 'php-swoole'
 
     phpMyAdmin:
         source: 'https://files.phpmyadmin.net/phpMyAdmin/5.2.0/phpMyAdmin-5.2.0-all-languages.zip'
