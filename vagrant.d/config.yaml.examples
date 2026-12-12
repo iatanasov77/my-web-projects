@@ -60,6 +60,7 @@ subsystems:
         enabled: true
         docker_users: ['vagrant', 'root']
         version: 'latest'
+        dns: ['8.8.8.8', '10.0.2.3']
         ############################################################################################
         # Uncomment 'tcp_bind' options if you want docker engine to be accessed from other hosts
         ############################################################################################
