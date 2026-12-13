@@ -317,6 +317,7 @@ subsystems:
             enabled: true
             version: 'latest'
             adminPass: 'Kafka123'
+            replicationFactor: 1
             
             nodes:
                 - 'kafka1'

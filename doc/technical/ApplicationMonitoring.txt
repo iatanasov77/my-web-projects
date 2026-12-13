@@ -1,11 +1,28 @@
 1. Docker Compose Service Waiting
     https://stackoverflow.com/a/72629559/12693473
 
-2. Producing Messages
-
-
-3. Consuming Messages
-
+2. Topics
+    env -u KAFKA_OPTS /usr/bin/kafka-topics --bootstrap-server localhost:9092 --list
+    env -u KAFKA_OPTS /usr/bin/kafka-topics --bootstrap-server localhost:9092 --describe
     
+    env -u KAFKA_OPTS /usr/bin/kafka-topics --bootstrap-server localhost:9092 --create --topic new-topic
+    
+3. Producing Messages
+    # Kafka Console Producer
+    env -u KAFKA_OPTS /usr/bin/kafka-console-producer --bootstrap-server localhost:9092 --topic demo
+
+    # VankoSoft Kafka Producer
+    php bin/game-platform vankosoft:monitoring:kafka-publish fgddfdfh
+    
+    # VankoSoft RabbitMQ Producer
+    php bin/game-platform vankosoft:monitoring:rabbitmq-publish fgddfdfh
+
+4. Consuming Messages
+    # Kafka Console Consumer
+    env -u KAFKA_OPTS /usr/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic demo --from-beginning
+
     php bin/game-platform messenger:consume async -vv
+
+5. Get Dashboard debug
+    cat /opt/grafana/debug/${dashboard}.txt
 
