@@ -12,7 +12,7 @@
     env -u KAFKA_OPTS /usr/bin/kafka-console-producer --bootstrap-server localhost:9092 --topic demo
 
     # VankoSoft Kafka Producer
-    php bin/game-platform vankosoft:monitoring:kafka-publish fgddfdfh
+    php bin/game-platform vankosoft:monitoring:kafka-publish fgddfdfh --topic=demo
     
     # VankoSoft RabbitMQ Producer
     php bin/game-platform vankosoft:monitoring:rabbitmq-publish fgddfdfh

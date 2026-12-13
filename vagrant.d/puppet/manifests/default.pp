@@ -88,7 +88,7 @@ node default
 	
 	# Config DevOps Hosts
 	$devopsHosts.each |String $key, Hash $hostConfig| {
-	   vs_devenv::system_host{ "${hostConfig['host_fqdn']}":
+	    vs_devenv::system_host{ "${hostConfig['host_fqdn']}":
             hostIp      => $hostConfig['host_ip'],
             hostName    => $hostConfig['host_fqdn'],
         }
