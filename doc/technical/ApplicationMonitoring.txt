@@ -21,7 +21,8 @@
     # Kafka Console Consumer
     env -u KAFKA_OPTS /usr/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic demo --from-beginning
 
-    php bin/game-platform messenger:consume async -vv
+    php bin/game-platform messenger:consume kafka_topic_demo_consumer -vv
+    php bin/game-platform messenger:consume kafka_topic_test_consumer -vv
 
 5. Get Dashboard debug
     cat /opt/grafana/debug/${dashboard}.txt
