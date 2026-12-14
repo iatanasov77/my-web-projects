@@ -1,35 +1,47 @@
-1. Docker Compose Service Waiting
-    https://stackoverflow.com/a/72629559/12693473
+I. Apache Kafka
 
-2. Topics
-    env -u KAFKA_OPTS /usr/bin/kafka-topics --bootstrap-server localhost:9092 --list
-    env -u KAFKA_OPTS /usr/bin/kafka-topics --bootstrap-server localhost:9092 --describe
+    1. Create Topics
+        env -u KAFKA_OPTS /usr/bin/kafka-topics --bootstrap-server localhost:9092 --list
+        env -u KAFKA_OPTS /usr/bin/kafka-topics --bootstrap-server localhost:9092 --describe
+        
+        env -u KAFKA_OPTS /usr/bin/kafka-topics --bootstrap-server localhost:9092 --create --topic new-topic
+        
+    2. Producing Messages
+        # Kafka Console Producer
+        env -u KAFKA_OPTS /usr/bin/kafka-console-producer --bootstrap-server localhost:9092 --topic demo
     
-    env -u KAFKA_OPTS /usr/bin/kafka-topics --bootstrap-server localhost:9092 --create --topic new-topic
+        # VankoSoft Kafka Producer
+        php bin/game-platform vankosoft:monitoring:kafka-publish fgddfdfh --topic=demo
     
-3. Producing Messages
-    # Kafka Console Producer
-    env -u KAFKA_OPTS /usr/bin/kafka-console-producer --bootstrap-server localhost:9092 --topic demo
-
-    # VankoSoft Kafka Producer
-    php bin/game-platform vankosoft:monitoring:kafka-publish fgddfdfh --topic=demo
+    3. Consuming Messages
+        # Kafka Console Consumer
+        env -u KAFKA_OPTS /usr/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic demo --from-beginning
     
-    # RabbitMQ Console Producer
-    rabbitmqadmin declare exchange --name cli-exchange --type fanout
-    rabbitmqadmin declare queue --name cli-queue
-    rabbitmqadmin declare binding --source cli-exchange --destination cli-queue --destination-type queue --routing-key not-used
-    rabbitmqadmin publish message --exchange cli-exchange --routing-key not-used --payload "Hello World"
+        php bin/game-platform messenger:consume kafka_topic_demo_consumer -vv
+        php bin/game-platform messenger:consume kafka_topic_test_consumer -vv
     
-    # VankoSoft RabbitMQ Producer
-    php bin/game-platform vankosoft:monitoring:rabbitmq-publish fgddfdfh
+II. RabbitMQ
+    
+    1. Create Exchanges and Queues
+        # RabbitMQ Console Producer
+        rabbitmqadmin declare exchange --name cli-exchange --type fanout
+        rabbitmqadmin declare queue --name cli-queue
+        rabbitmqadmin declare binding --source cli-exchange --destination cli-queue --destination-type queue --routing-key not-used
+    
+    2. Producing Messages
+        
+        rabbitmqadmin publish message --exchange cli-exchange --routing-key not-used --payload "Hello World"
+        
+        # VankoSoft RabbitMQ Producer
+        php bin/game-platform vankosoft:monitoring:rabbitmq-publish fgddfdfh
+    
+    3. Consuming Messages
+        # Kafka Console Consumer
+        env -u KAFKA_OPTS /usr/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic demo --from-beginning
+    
+        php bin/game-platform messenger:consume kafka_topic_demo_consumer -vv
+        php bin/game-platform messenger:consume kafka_topic_test_consumer -vv
 
-4. Consuming Messages
-    # Kafka Console Consumer
-    env -u KAFKA_OPTS /usr/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic demo --from-beginning
-
-    php bin/game-platform messenger:consume kafka_topic_demo_consumer -vv
-    php bin/game-platform messenger:consume kafka_topic_test_consumer -vv
-
-5. Get Dashboard debug
-    cat /opt/grafana/debug/${dashboard}.txt
-
+III. Grafana
+    1. Get Dashboard debug
+        cat /opt/grafana/debug/${dashboard}.txt

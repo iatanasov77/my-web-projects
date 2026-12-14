@@ -322,6 +322,10 @@ subsystems:
             nodes:
                 - 'kafka1'
             
+            topics:
+                - 'demo'
+                - 'test'
+            
             exporters:
                 KafkaExporter:
                     enabled: true
@@ -357,16 +361,32 @@ subsystems:
                 prometheusPlugin: 15692
             
             exchanges:
-                - name: 'user.exchange'
+                - name: 'logs'
+                  type: 'fanout'
+                - name: 'direct_logs'
                   type: 'direct'
+                - name: 'topic_logs'
+                  type: 'topic'
             
             queues:
-                - name: 'user.queue'
+                - name: 'hello'
+                - name: 'task_queue'
+                - name: 'logs_crytical'
+                - name: 'logs_warning'
             
             bindings:
-                - source: 'user.exchange'
-                  destination: 'user.queue'
-                  routing_key: 'user.created'
+                - source: ""  # Default Exchange
+                  destination: 'hello'
+                  routing_key: 'hello'
+                - source: ""  # Default Exchange
+                  destination: 'task_queue'
+                  routing_key: 'task_queue'
+                - source: "direct_logs"
+                  destination: 'logs_crytical'
+                  routing_key: 'crytical'
+                - source: "direct_logs"
+                  destination: 'logs_warning'
+                  routing_key: 'warning'
     
     ##############################################################################################
     # Mercure Releases: https://github.com/dunglas/mercure/releases
