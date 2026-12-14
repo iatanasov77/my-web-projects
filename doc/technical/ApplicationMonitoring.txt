@@ -14,6 +14,12 @@
     # VankoSoft Kafka Producer
     php bin/game-platform vankosoft:monitoring:kafka-publish fgddfdfh --topic=demo
     
+    # RabbitMQ Console Producer
+    rabbitmqadmin declare exchange --name cli-exchange --type fanout
+    rabbitmqadmin declare queue --name cli-queue
+    rabbitmqadmin declare binding --source cli-exchange --destination cli-queue --destination-type queue --routing-key not-used
+    rabbitmqadmin publish message --exchange cli-exchange --routing-key not-used --payload "Hello World"
+    
     # VankoSoft RabbitMQ Producer
     php bin/game-platform vankosoft:monitoring:rabbitmq-publish fgddfdfh
 
