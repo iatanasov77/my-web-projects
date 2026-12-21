@@ -211,6 +211,13 @@ subsystems:
     app_monitoring:
         enabled: true
         
+        consumers:
+            doctrine_bus:
+                command:
+                    cwd: '/projects/VS_GamePlatform'
+                    phpBin: '/usr/bin/php' # In Production: /usr/bin/php8.2
+                    command: 'bin/game-platform messenger:consume doctrine_bus -vv'
+        
         grafana:
             enabled: true
             version: 'latest'
