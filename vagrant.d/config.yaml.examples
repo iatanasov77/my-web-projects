@@ -218,11 +218,24 @@ subsystems:
                     phpBin: '/usr/bin/php' # In Production: /usr/bin/php8.2
                     command: 'bin/game-platform messenger:consume doctrine_bus -vv'
         
+        #############################################################################
+        # MY Dashboards Working on Version '13.4.1'
+        # Plugin 'golioth-websocket-datasource' Working on Version '11.1.2'
+        #############################################################################
         grafana:
             enabled: true
-            version: 'latest'
+            
+            #version: '13.4.1'
+            version: '11.1.2'
+            
             port: 3000
             password: 'Grafana@123'
+            
+            # Manual: https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/#install-plugins-in-the-docker-container
+            plugins: 'golioth-websocket-datasource'
+            
+            extraHosts:
+                - "game-platform.lh:10.3.3.2"
             
             volumes:
                 - 'grafana-storage'
@@ -241,6 +254,9 @@ subsystems:
                     
                     sslCertificates:
                         - 'myprojects.lh'
+                    
+                    extraHosts:
+                        - "vankosoft.lh:10.3.3.2"
                     
                     alertmanager:
                         version: 'latest'

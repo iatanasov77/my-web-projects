@@ -6,5 +6,8 @@ II. Consume a Message
     php bin/game-platform messenger:consume doctrine_bus -vv
 
 III. Grafana
-    1. Get Dashboard debug
+    1. Export Datasources Configs
+        docker exec -it grafana curl -sS "http://localhost:3000/api/datasources" | jq | yq --prettyPrint
+    
+    2. Get Dashboard debug
         cat /opt/grafana/debug/${dashboard}.txt
