@@ -1,3 +1,20 @@
+6.4.1	|	Release date: **01.01.2027**
+============================================
+* New Features:
+  - Improve Kafka Docker Compose Services Order.
+  - Add Apache Kafka Nodes into System Hosts.
+  - Configure rabbitmqadmin
+  - Add Apache Kafka Topics into Kafka Containers.
+  - Update Some Documentation.
+  - Create a Script to stop and start monitoring containers.
+  - Add Monitoring Check Exists Script
+  - Add Application Monitoring Consumer Services.
+  - Add Healthcheck Config in Mercure Docker Compose File.
+  - Trying to Use Grafana Plugin for Websocket Monitoring.
+  - Improve Grafana/Prometheus Installation.
+  - Try to Add Self Signed Certificates into Browsers.
+
+
 6.4.0	|	Release date: **12.12.2026**
 ============================================
 * New Features:
