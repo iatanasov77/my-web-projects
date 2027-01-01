@@ -1,0 +1,28 @@
+
+I. На хост машината (където е браузърът ти)
+    1. Инсталация на mkcert
+    
+        Отворете PowerShell или Command Prompt като администратор и инсталирайте mkcert чрез един от пакетните мениджъри за Windows:
+        • Чрез winget (вграден в Windows 10/11):powershell
+        
+        winget install FiloSottile.mkcert
+
+    2. Инсталирай локалния CA на хоста:
+        mkcert -install
+    
+    3. Генерирай сертификат за локалния домейн/IP на VM-а (в папка, достъпна от Vagrantfile, напр. ./certs):
+        mkdir -p certs
+        mkcert -cert-file certs/dev.pem -key-file certs/dev-key.pem app.local 192.168.0.103
+    
+    4. Доверяване на rootCA.pem вътре във Vagrant VM
+        sudo cp /vagrant/certs/rootCA.pem /etc/pki/ca-trust/source/anchors/mkcert-rootCA.crt
+        sudo update-ca-trust extract
+    
+    5. Конфигурация на уеб сървъра във VM
+
+        Насочи Nginx/Apache към споделените dev.pem и dev-key.pem (или ги копирай в /etc/ssl/... при provision):
+    
+    6. Автоматизация през Vagrantfile: Добави shell provisioner, 
+        който копира само rootCA.pem и вика update-ca-certificates / update-ca-trust (напр. при vagrant up или vagrant provision).
+
+    

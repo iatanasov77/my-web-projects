@@ -1,11 +1,13 @@
-1. Docker Compose Service Waiting
-    https://stackoverflow.com/a/72629559/12693473
+I. Produce a Message
+    php bin/game-platform vankosoft:monitoring:sample-message sgfgdgf
+    php bin/game-platform vankosoft:monitoring:doctrine-message sgfgdgf
 
-2. Producing Messages
+II. Consume a Message
+    php bin/game-platform messenger:consume doctrine_bus -vv
 
-
-3. Consuming Messages
-
+III. Grafana
+    1. Export Datasources Configs
+        docker exec -it grafana curl -sS "http://localhost:3000/api/datasources" | jq | yq --prettyPrint
     
-    php bin/game-platform messenger:consume async -vv
-
+    2. Get Dashboard debug
+        cat /opt/grafana/debug/${dashboard}.txt
